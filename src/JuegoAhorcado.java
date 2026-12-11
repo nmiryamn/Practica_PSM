@@ -57,4 +57,16 @@ public class JuegoAhorcado {
         return MAX_ERRORES - errores;
     }
 
+    public boolean hasGanado() {
+        return palabraSecreta.equals(String.valueOf(progreso));
+    }
+
+    public boolean hasPerdido() {
+        return errores >= MAX_ERRORES;
+    }
+
+    public boolean haTerminado() {
+        return hasGanado() || hasPerdido();
+    }
+
 }
