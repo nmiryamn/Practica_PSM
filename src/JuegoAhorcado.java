@@ -3,13 +3,16 @@
 public class JuegoAhorcado {
 
     private static final String[] PALABRAS = {"PROGRAMACION", "JAVA", "AHORCADO", "COMPUTADORA", "DEVELOPER", "ALGORITMO", "VARIABLE", "FUNCION", "OBJETO", "CLASE", "METODO", "INTERFAZ", "HERENCIA", "POLIMORFISMO", "ENCAPSULAMIENTO", "ABSTRACCION", "CONSTRUCTOR", "EXCEPCION", "ARRAY", "LISTA"};
+    public static final int MAX_ERRORES = 6;
 
     private String palabraSecreta;
     private char[] progreso;
+    private int errores;
     
     public JuegoAhorcado() {
         this.palabraSecreta = seleccionarPalabraAleatoria();
         this.progreso = new char[palabraSecreta.length()];
+        this.errores = 0;
         for (int i = 0; i < progreso.length; i++) {
             progreso[i] = '_';
         }
@@ -40,7 +43,18 @@ public class JuegoAhorcado {
                 acierto = true;
             }
         }
+        if(!acierto && errores < MAX_ERRORES) {
+            errores++;
+        }
         return acierto;
+    }
+
+    public int getErrores() {
+        return errores;
+    }
+
+    public int getIntentosRestantes() {
+        return MAX_ERRORES - errores;
     }
 
 }

@@ -10,6 +10,7 @@ public class Main {
         System.out.println("La palabra secreta tiene " + juego.getPalabraSecreta().length() + " letras.");
         System.out.println("Palabra: " + juego.getProgresoConEspacios());
 
+        DibujoAhorcado.mostrar(juego.getErrores());
         while(true){
             System.out.print("Introduce una letra (o 0 para salir): ");
             String input = scanner.nextLine().toUpperCase();
@@ -34,7 +35,8 @@ public class Main {
             }
 
             System.out.println("Palabra: " + juego.getProgresoConEspacios());
-
+            DibujoAhorcado.mostrar(juego.getErrores());
+            System.out.println("Errores: " + juego.getErrores() + " / " + JuegoAhorcado.MAX_ERRORES);
         }
 
         scanner.close();
