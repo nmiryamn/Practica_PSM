@@ -27,6 +27,20 @@ public class JuegoAhorcado {
     public char[] getProgreso() {
         return progreso;
     }
+
+    public String getProgresoConEspacios() {
+        return String.valueOf(progreso).replace("", " ").trim();
+    }
     
+    public boolean adivinarLetra(char letra) {
+        boolean acierto = false;
+        for (int i = 0; i < palabraSecreta.length(); i++) {
+            if (palabraSecreta.charAt(i) == letra) {
+                progreso[i] = letra;
+                acierto = true;
+            }
+        }
+        return acierto;
+    }
 
 }
