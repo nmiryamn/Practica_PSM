@@ -11,9 +11,9 @@ public class Main {
         System.out.println("Palabra: " + juego.getProgresoConEspacios());
 
         DibujoAhorcado.mostrar(juego.getErrores());
-        while(true){
+        while(!juego.haTerminado()) {
             System.out.print("Introduce una letra (o 0 para salir): ");
-            String input = scanner.nextLine().toUpperCase();
+            String input = scanner.nextLine().toUpperCase().trim();
             
             if(input.equals("0")) {
                 System.out.println("Gracias por jugar. ¡Hasta luego!");
@@ -37,6 +37,12 @@ public class Main {
             System.out.println("Palabra: " + juego.getProgresoConEspacios());
             DibujoAhorcado.mostrar(juego.getErrores());
             System.out.println("Errores: " + juego.getErrores() + " / " + JuegoAhorcado.MAX_ERRORES);
+        }
+
+        if (juego.hasGanado()) {
+            System.out.println("¡Felicidades! Has adivinado la palabra: " + juego.getPalabraSecreta());
+        } else if (juego.hasPerdido()) {
+            System.out.println("Has perdido. Se agotaron los " + JuegoAhorcado.MAX_ERRORES + " intentos. La palabra era: " + juego.getPalabraSecreta());
         }
 
         scanner.close();
