@@ -18,7 +18,7 @@ public class JuegoAhorcado {
         for (int i = 0; i < progreso.length; i++) {
             progreso[i] = '_';
         }
-        this.letrasIntentadas = new char[26]; // Para almacenar letras intentadas
+        this.letrasIntentadas = new char[27]; // Para almacenar letras intentadas
         this.indiceLetrasIntentadas = 0;
     }
 
@@ -29,7 +29,7 @@ public class JuegoAhorcado {
         for (int i = 0; i < progreso.length; i++) {
             progreso[i] = '_';
         }
-        this.letrasIntentadas = new char[26]; // Para almacenar letras intentadas
+        this.letrasIntentadas = new char[27]; // Para almacenar letras intentadas
         this.indiceLetrasIntentadas = 0;
     }
 

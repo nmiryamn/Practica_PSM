@@ -7,12 +7,23 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         JuegoAhorcado juego;
         
-        System.out.println("¡Bienvenido al JUEGO DEL AHORCADO!");
+        System.out.println("\n===============================");
+        System.out.println("      JUEGO DEL AHORCADO");
+        System.out.println("===============================");
         System.out.println("1. Un jugador (contra la máquina)");
-        System.out.println("2. Dos jugadores (uno introduce la palabra y el otro la adivina)");
-        System.out.print("Elige un modo de juego (1 o 2): ");
-        String opcion = leerLinea(scanner).trim();
-
+        System.out.println("2. Dos jugadores (mejor de 5 partidas)\n");
+        String opcion;
+        
+        while(true){
+            System.out.print("Elige un modo de juego (1 o 2): ");
+            opcion = leerLinea(scanner).trim();
+            if(opcion.equals("1") || opcion.equals("2")) {
+                break;
+            } else {
+                System.out.println("Opción inválida. Por favor, introduce 1 o 2.");
+            }
+        } 
+        
         if (opcion.equals("2")) {
             jugarDosJugadores(scanner);
         }
@@ -52,14 +63,14 @@ public class Main {
             boolean acierto = juego.adivinarLetra(letra);
 
             if (acierto) {
-                System.out.println("¡Correcto!");
+                System.out.println("\n¡Correcto!");
             } else {
-                System.out.println("Incorrecto.");
+                System.out.println("\nIncorrecto.");
             }
 
             System.out.println("Palabra: " + juego.getProgresoConEspacios());
             DibujoAhorcado.mostrar(juego.getErrores());
-            System.out.println("Errores: " + juego.getErrores() + " / " + JuegoAhorcado.MAX_ERRORES);
+            System.out.println("Errores: " + juego.getErrores() + " / " + JuegoAhorcado.MAX_ERRORES + "\n");
         }
 
         if (juego.hasGanado()) {
@@ -72,6 +83,7 @@ public class Main {
     }
 
     private static void jugarDosJugadores(Scanner scanner) {
+        System.out.println();
         System.out.print("Nombre del Jugador 1: ");
         String jugador1 = leerLinea(scanner).trim();
         if(jugador1.isEmpty()) {
@@ -95,8 +107,8 @@ public class Main {
             String jugadorPropone = proponeJ1 ? jugador1 : jugador2;
             String jugadorAdivina = proponeJ1 ? jugador2 : jugador1;
 
-            System.out.println("\n----- Ronda " + ronda + " -----");
-            System.out.println("Propone palabra: " + jugadorPropone + " | Adivina palabra: " + jugadorAdivina);
+            System.out.println("\n---------- Ronda " + ronda + " de " + MAX_PARTIDAS + " ----------");
+            System.out.println("Propone palabra: " + jugadorPropone + " | Adivina: " + jugadorAdivina + "\n");
 
             String palabraSecreta = pedirPalabraSecreta(scanner, jugadorPropone);
             JuegoAhorcado juego = new JuegoAhorcado(palabraSecreta);
@@ -122,10 +134,12 @@ public class Main {
             
         }
 
-        System.out.print("\n======RESULTADO FINAL======\n");
-        System.out.println(jugador1 + " " + victoriasJugador1 + " | " + jugador2 + " " + victoriasJugador2);
+        System.out.println("\n===============================");
+        System.out.println("        RESULTADO FINAL");
+        System.out.println("===============================");
+        System.out.println(jugador1 + ": " + victoriasJugador1 + "  |  " + jugador2 + ": " + victoriasJugador2);
         String ganador = (victoriasJugador1 > victoriasJugador2) ? jugador1 : jugador2;
-        System.out.println("¡El ganador es: " + ganador + "!");
+        System.out.println("¡El ganador es: " + ganador + "!\n");
 
     }
 
@@ -142,7 +156,7 @@ public class Main {
             } else {
                 palabra = new String(console.readPassword()).toUpperCase().trim();
             }
-            if (palabra.matches("[A-Z]+")) {
+            if (palabra.matches("[A-ZÑ]+")) {
                 break;
             } else {
                 System.out.println("Palabra inválida. Debe contener solo letras y no tener espacios.");
