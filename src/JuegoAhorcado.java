@@ -8,6 +8,8 @@ public class JuegoAhorcado {
     private String palabraSecreta;
     private char[] progreso;
     private int errores;
+    private char[] letrasIntentadas;
+    private int indiceLetrasIntentadas;
     
     public JuegoAhorcado() {
         this.palabraSecreta = seleccionarPalabraAleatoria();
@@ -16,6 +18,8 @@ public class JuegoAhorcado {
         for (int i = 0; i < progreso.length; i++) {
             progreso[i] = '_';
         }
+        this.letrasIntentadas = new char[26]; // Para almacenar letras intentadas
+        this.indiceLetrasIntentadas = 0;
     }
 
     public JuegoAhorcado(String palabraSecreta) {
@@ -25,6 +29,8 @@ public class JuegoAhorcado {
         for (int i = 0; i < progreso.length; i++) {
             progreso[i] = '_';
         }
+        this.letrasIntentadas = new char[26]; // Para almacenar letras intentadas
+        this.indiceLetrasIntentadas = 0;
     }
 
     private String seleccionarPalabraAleatoria() {
@@ -45,6 +51,13 @@ public class JuegoAhorcado {
     }
     
     public boolean adivinarLetra(char letra) {
+        letra = Character.toUpperCase(letra);
+        if(yaIntentada(letra)) {
+            return false; // La letra ya fue intentada
+        }
+        if(indiceLetrasIntentadas < letrasIntentadas.length) {
+            letrasIntentadas[indiceLetrasIntentadas++] = letra;
+        }
         boolean acierto = false;
         for (int i = 0; i < palabraSecreta.length(); i++) {
             if (palabraSecreta.charAt(i) == letra) {
@@ -76,6 +89,16 @@ public class JuegoAhorcado {
 
     public boolean haTerminado() {
         return hasGanado() || hasPerdido();
+    }
+
+    public boolean yaIntentada(char letra) {
+        letra = Character.toUpperCase(letra);
+        for(int i = 0; i < indiceLetrasIntentadas; i++) {
+            if(letrasIntentadas[i] == letra) {
+                return true;
+            }
+        }
+        return false;
     }
 
 }
