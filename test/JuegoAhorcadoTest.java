@@ -64,4 +64,30 @@ public class JuegoAhorcadoTest extends TestCase {
         assertTrue(juegoConPalabra.hasPerdido()); // Verifica que el jugador haya perdido
         assertTrue(juegoConPalabra.haTerminado()); // Verifica que el juego haya terminado
     }
+
+
+    // ---------------------------- TESTS  V1.1 -------------------------------
+
+    public void testConstructorPalabraPersonalizada(){
+        JuegoAhorcado juegoConPalabra = new JuegoAhorcado("ahorcado");
+        assertEquals("AHORCADO", juegoConPalabra.getPalabraSecreta()); // Verifica que la palabra secreta sea "AHORCADO"
+        assertEquals("________", String.valueOf(juegoConPalabra.getProgreso())); // Verifica que el progreso inicial sea "________"
+        for (char c : juegoConPalabra.getProgreso()) { // Verifica que todos los caracteres en el progreso sean guiones bajos
+            assertEquals('_', c);
+        }
+        assertEquals(0, juegoConPalabra.getErrores()); // Verifica que el número de errores inicial sea 0
+    }
+
+    public void testLetraRepetidaNoConsumeIntento(){
+        juegoConPalabra.adivinarLetra('Z');
+        assertEquals(1, juegoConPalabra.getErrores()); // Verifica que el número de errores sea 1
+        assertTrue(juegoConPalabra.yaIntentada('Z')); // Verifica que la letra 'Z' haya sido intentada
+
+        juegoConPalabra.adivinarLetra('Z'); // Intentar adivinar la misma letra nuevamente
+        assertEquals(1, juegoConPalabra.getErrores()); // Verifica que el número de errores siga siendo 1
+
+        assertTrue(juegoConPalabra.adivinarLetra('A')); 
+        juegoConPalabra.adivinarLetra('A'); // Repetir una letra correcta tampoco debe sumar error
+        assertEquals(1, juegoConPalabra.getErrores()); // Verifica que el número de errores siga siendo 1
+    }
 }
