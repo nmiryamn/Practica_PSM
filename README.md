@@ -7,8 +7,8 @@ Autora: Miryam Merchán León
 ## Descripción del proyecto
 Consiste en desarrollar el juego del ahorcado en consola con Java en dos incrementos, aplicando un plan de medición basado en PSM y el registro de tiempos y defectos con Process Dashboard (PSP0.1):
 
-- Versión 1.0 (actual): partida individual contra la máquina. El programa elige una palabra aleatoria de una lista predefinida, la muestra con guiones, permite introducir letras destapando las acertadas, dibuja el ahorcado poco a poco hasta un máximo de 6 fallos y avisa al ganar o perder.
-- Versión 1.1 (próximo incremento): modo competición para dos jugadores al mejor de cinco partidas, alternando roles, evitando que repetir una letra cuente como fallo.
+- Versión 1.0: partida individual contra la máquina. El programa elige una palabra aleatoria de una lista predefinida, la muestra con guiones, permite introducir letras destapando las acertadas, dibuja el ahorcado poco a poco hasta un máximo de 6 fallos y avisa al ganar o perder.
+- Versión 1.1 (actual): modo competición para dos jugadores al mejor de cinco partidas, alternando roles y ocultando la palara al adversario. Además impide que repetir una letra ya introducida consuma un nuevo intento e incluye pruebas unitarias con JUnit para verificar que todo lo de la v1.0 sigue funcionando. 
 
 ## Estructura del repositorio
 - `src/Main.java`: bucle principal del juego y lectura de letras por consola.
@@ -16,6 +16,8 @@ Consiste en desarrollar el juego del ahorcado en consola con Java en dos increme
 - `src/DibujoAhorcado.java`: dibujo progresivo del ahorcado en consola según el número de fallos (de 0 a 6).
 - `doc/Tarea9_Plan_Medicion_PSM.pdf`: plan de medición PSM entregado en E1.
 - `doc/E2_Informe_Intermedio_v1.0.pdf`: informe intermedio de la versión 1.0 e hipótesis de mejora para la v1.1.
+- `doc/pdash-Miryam-2026-12-18.zip`: respaldo de Process Dashboard con las mediciones de v1.0 y v1.1.
+- `test/JuegoAhorcadoTest.java`: pruebas unitarias con JUnit (regresión de v1.0 y nuevas funcionalidades de v1.1).
 
 ## Requisitos y cómo ejecutarlo
 
