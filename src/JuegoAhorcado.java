@@ -18,6 +18,15 @@ public class JuegoAhorcado {
         }
     }
 
+    public JuegoAhorcado(String palabraSecreta) {
+        this.palabraSecreta = palabraSecreta.toUpperCase();
+        this.progreso = new char[palabraSecreta.length()];
+        this.errores = 0;
+        for (int i = 0; i < progreso.length; i++) {
+            progreso[i] = '_';
+        }
+    }
+
     private String seleccionarPalabraAleatoria() {
         int indice = (int) (Math.random() * PALABRAS.length);
         return PALABRAS[indice];
