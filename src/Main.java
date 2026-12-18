@@ -45,6 +45,10 @@ public class Main {
             }
 
             char letra = input.charAt(0);
+            if(juego.yaIntentada(input.charAt(0))) {
+                System.out.println("Ya has intentado esa letra. Intenta con otra.");
+                continue;
+            }
             boolean acierto = juego.adivinarLetra(letra);
 
             if (acierto) {
